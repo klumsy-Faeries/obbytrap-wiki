@@ -321,6 +321,7 @@ footer { color: var(--muted); font-size: 0.88rem; border-top: 1px solid var(--li
         <li>If your faction holds more chunks than it has power, an enemy can claim your land for themselves, starting from its edge.</li>
         <li>That takes a lot of deaths: a faction of five has 500 power.</li>
         <li>Leaving a faction is allowed even when your power is below zero.</li>
+        <li>A faction that loses its last chunk to an enemy gets a headstone in the <a href="#cemetery">spawn cemetery</a>.</li>
       </ul>
 
       <h3>What your land protects</h3>
@@ -915,6 +916,7 @@ footer { color: var(--muted); font-size: 0.88rem; border-top: 1px solid var(--li
       <div class="scroll"><table>
         <tr><th>Event</th><th>When</th><th>Where</th><th>You win</th></tr>
         <tr><td><a href="#raid-event">Raid event</a></td><td>Every 4 hours</td><td><code>/raid</code></td><td>The vault's loot, for your faction</td></tr>
+        <tr><td><a href="#grave-robbing">Grave Robbing</a></td><td>2pm and 10pm, server time</td><td>The spawn cemetery</td><td>TNT, creeper eggs, money and crate keys from the graves</td></tr>
         <tr><td>KOTH</td><td>Daily, 6pm UK time</td><td><code>/warp koth</code></td><td>A KOTH key: 3 to 5 items from the loot chest</td></tr>
         <tr><td>Envoy</td><td>Every hour</td><td>Around spawn</td><td>Whatever is in the crates you reach first</td></tr>
         <tr><td>Chat game</td><td>Every 10 minutes</td><td>Chat</td><td>$2,500</td></tr>
@@ -975,9 +977,118 @@ footer { color: var(--muted); font-size: 0.88rem; border-top: 1px solid var(--li
       <p>Hosted by staff. Empty your inventory and armour, then type <code>/lms join</code>. There is a 3-minute countdown and 10 seconds of protection at the start. The last player alive wins 4 Abyss keys.</p>
     </section>
 
+    <section id="cemetery" data-group="Events and PvP">
+      <h2>The spawn cemetery</h2>
+      <p class="lead">Every faction that falls on this map gets a headstone in the cemetery at spawn, with its leader's head on top. The whole server is told when one goes up.</p>
+
+      <h3>When a faction gets a headstone</h3>
+      <ul>
+        <li>It disbands, including when its last member leaves.</li>
+        <li>An enemy overclaims its last chunk. It's buried on the spot.</li>
+        <li>It unclaims its own last chunk and doesn't claim land again within 30 minutes. Moving base is safe if you reclaim in time.</li>
+        <li>It needs at least 3 members at its peak and has to be at least 24 hours old. Each faction gets one headstone per map.</li>
+        <li>When every plot is taken, the oldest headstone makes room for the new one. Headstones can't be broken.</li>
+      </ul>
+
+      <h3>What it shows</h3>
+      <p>The faction's name, its leader's head, when it was founded and when it fell, its peak member count, the cause of death and an epitaph. Right-click the head, the block under it or the grave in front of it for the full story: every member at the time, how long the faction lasted and who raided it.</p>
+
+      <h3>Cause of death</h3>
+      <div class="scroll"><table>
+        <tr><th>The headstone says</th><th>When</th></tr>
+        <tr><td><strong class="c-enemy">Raided by</strong> a faction</td><td>An enemy did serious raid damage to its land in the 48 hours before it died. The faction that did the most gets the credit.</td></tr>
+        <tr><td><strong>Overclaimed by</strong> a faction</td><td>No serious raid, but an enemy overclaimed its last chunk.</td></tr>
+        <tr><td><strong>Disbanded</strong></td><td>Anything else.</td></tr>
+      </table></div>
+      <p>Raid damage is scored per enemy faction. 150 points is a serious raid.</p>
+      <div class="scroll"><table>
+        <tr><th>Against their land</th><th class="num">Points</th></tr>
+        <tr><td>A TNT or creeper explosion inside their claim</td><td class="num">1 each</td></tr>
+        <tr><td>A block of theirs destroyed, by explosion or by hand</td><td class="num">0.25 each</td></tr>
+        <tr><td>A chunk of theirs overclaimed</td><td class="num">20 each</td></tr>
+      </table></div>
+      <ul>
+        <li>TNT you light and creepers you spawn from eggs count for your faction, and so does a cannon in your own land.</li>
+        <li>A cannon in the wilderness counts for the faction of whoever last pressed a button, lever or pressure plate, or placed redstone, within 24 blocks of it in the 45 seconds before the shot. Have one of your own members fire it.</li>
+        <li>Allies and truces breaking blocks in each other's land don't count.</li>
+      </ul>
+
+      <h3>Epitaphs</h3>
+      <ul>
+        <li>The faction credited with the kill gets 10 minutes to carve one line on the headstone with <code>/epitaph &lt;text&gt;</code>. Its leader, co-leaders and moderators can use it, and they get a chat button when the faction falls, or when they log in during those 10 minutes.</li>
+        <li>3 to 40 characters. Colour codes are removed, and it goes through the chat filter: no slurs, links or IP addresses, and not while muted.</li>
+        <li>You can change it until the 10 minutes are up. The finished epitaph is announced to the server.</li>
+      </ul>
+    </section>
+
+    <section id="grave-robbing" data-group="Events and PvP">
+      <h2>Grave Robbing</h2>
+      <p class="lead">Twice a day the graves in the spawn cemetery crack open for 15 minutes, and the cemetery becomes a PvP zone. Dig them up for TNT, sponges, creeper eggs, money and crate keys.</p>
+
+      <h3>When</h3>
+      <ul>
+        <li>At 2pm and 10pm, server time.</li>
+        <li>Warnings go out 10, 5 and 1 minutes before, then at 30 and 10 seconds.</li>
+        <li>It ends after 15 minutes, or sooner once every grave has been robbed. A summary names the faction that robbed the most graves and the best item pulled.</li>
+      </ul>
+
+      <h3>The PvP zone</h3>
+      <ul>
+        <li>Only the cemetery turns PvP. The rest of spawn stays safe, and you get a warning on screen when you walk in.</li>
+        <li>A hit only lands if both players are inside the cemetery. You can't attack into it from the safe part of spawn.</li>
+        <li>If you're inside when it starts, or log in inside, you have 10 seconds to leave before you can be hit. That ends early if you start digging or attack someone.</li>
+        <li>Faction members and allies still can't hurt each other. Players in peaceful factions can't fight or be fought there.</li>
+        <li>Staff, vanished, creative and flying players are left out of it entirely.</li>
+      </ul>
+
+      <h3>Digging up a grave</h3>
+      <ol class="steps">
+        <li><span>Stand on a grave. Unrobbed ones are cracked and sparkle purple.</span></li>
+        <li><span>Hold crouch. A progress bar shows above your hotbar, and the cracks grow so everyone nearby can see.</span></li>
+        <li><span>Keep holding for 5 seconds, or 8 for a fallen faction's headstone. The loot goes into your inventory, and anything that doesn't fit drops at your feet.</span></li>
+      </ol>
+      <p class="warn"><strong>Digging resets</strong> Your dig starts over if you take any damage, step off the grave, let go of crouch, teleport or die. Snowballs, eggs and fishing rods push you but don't stop it.</p>
+      <ul>
+        <li>One player digs a grave at a time. If someone is already digging it, stop them first.</li>
+        <li>Each grave can be robbed once per event.</li>
+        <li>Fallen factions' headstones can be robbed too. Stand on the grave in front of the head. They roll twice and have the best odds.</li>
+        <li>You can't dig while flying, in creative, or vanished.</li>
+      </ul>
+
+      <h3>Loot</h3>
+      <p>Each rob rolls a tier, then one reward from that tier.</p>
+      <div class="scroll"><table>
+        <tr><th>Tier</th><th class="num">Grave</th><th class="num">Cursed grave</th><th class="num">Headstone</th><th>Rewards</th></tr>
+        <tr><td><strong>Common</strong></td><td class="num">72%</td><td class="num">45%</td><td class="num">25%</td><td>16 to 32 TNT, $2,500 to $7,500, 4 to 8 sponges, 16 to 32 obsidian, 2 to 4 golden apples</td></tr>
+        <tr><td><strong class="c-truce">Rare</strong></td><td class="num">24%</td><td class="num">42%</td><td class="num">55%</td><td>64 TNT, 3 to 6 creeper eggs, 32 sponges, $15,000 to $30,000, a Dusk key, 1 or 2 enchanted golden apples</td></tr>
+        <tr><td><strong class="r-architect">Legendary</strong></td><td class="num">4%</td><td class="num">13%</td><td class="num">20%</td><td>$75,000 to $150,000, a Rift key, 192 TNT, 16 to 24 creeper eggs, or the Gravedigger's Blade: a diamond sword with Sharpness V, Fire Aspect II and Unbreaking III</td></tr>
+      </table></div>
+      <p>A headstone rolls twice. Legendary pulls and robbed headstones are announced to the server.</p>
+
+      <h3>Cursed graves</h3>
+      <p>About 1 grave in 7 is cursed each event, and a cursed grave looks like any other. You find out when you finish digging.</p>
+      <div class="scroll"><table>
+        <tr><th>Curse</th><th class="num">Chance</th><th>What happens</th><th>Loot</th></tr>
+        <tr><td>Restless dead</td><td class="num">40%</td><td>2 or 3 undead guards rise</td><td>Yes</td></tr>
+        <tr><td>Hex</td><td class="num">30%</td><td>Slowness II for 8s, Weakness for 10s, Nausea for 6s</td><td>Yes</td></tr>
+        <tr><td>Ambush</td><td class="num">20%</td><td>3 or 4 guards and Slowness for 4s</td><td>No</td></tr>
+        <tr><td>Doom</td><td class="num">10%</td><td>1 guard, Wither II for 6s and Blindness for 4s</td><td>No</td></tr>
+      </table></div>
+      <ul>
+        <li>The guards are a Grave Ghoul (zombie with an iron sword, 15 hearts, fast), a Bone Warden (skeleton archer, 12 hearts) and a Wither Sentinel (20 hearts).</li>
+        <li>They go for the robber, then anyone else in the cemetery. They stay near their grave, crumble after 90 seconds or when the event ends, and drop nothing.</li>
+      </ul>
+
+      <h3>When it ends</h3>
+      <ul>
+        <li>The cemetery is safe again, except for players who are mid-fight. Anyone still combat tagged keeps fighting their opponent inside the cemetery until the tag runs out.</li>
+        <li>While tagged you can't walk, pearl or teleport out of the cemetery into spawn, during the event or after it.</li>
+      </ul>
+    </section>
+
     <section id="pvp" data-group="Events and PvP">
       <h2>PvP</h2>
-      <p class="lead">PvP is on everywhere except inside spawn.</p>
+      <p class="lead">PvP is on everywhere except inside spawn. The one exception is the spawn cemetery during <a href="#grave-robbing">Grave Robbing</a>.</p>
 
       <h3>Combat tag</h3>
       <ul>
